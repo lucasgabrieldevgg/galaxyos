@@ -13,3 +13,6 @@ node_modules/
 
 # saída de build do canal
 roku/out/
+
+# pacotes gerados
+*.zip

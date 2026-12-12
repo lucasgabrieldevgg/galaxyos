@@ -1,6 +1,6 @@
 {
     "name": "galaxyos-roku",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "private": true,
     "description": "GalaxyOS — canal Roku (Fase 1: Home Deep Space)",
     "scripts": {

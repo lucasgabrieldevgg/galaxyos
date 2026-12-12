@@ -4,20 +4,20 @@
    em canvas + estrela cadente). Variantes Aurora e Limpo; o tema
    Claro (Minimal Daylight, v0.1) fica preservado nas Configurações.
    Palco 1920×1080 com moldura · foco = cursor · D-pad only.
-   Typeface: Manrope (display) + Roboto (texto/relógio, tabular).
+   Typeface: Space Grotesk (display/relógio, tabular) + Manrope (texto).
    ═══════════════════════════════════════════════════════════════ */
 
 :root{
   /* ── Deep Space — tema padrão ── */
   --bg:#05070F;
-  --surface:rgba(255,255,255,.055);
-  --surface-2:rgba(255,255,255,.10);
-  --panel:rgba(13,18,33,.88);
+  --surface:#0D1424;
+  --surface-2:#16203A;
+  --panel:#0D1424;
   --line:rgba(255,255,255,.11);
   --text:#EDF1F9;
   --text-2:#98A3BE;
   --accent:#6EE7FF;
-  --accent-2:#8B7CFF;
+  --accent-2:#F5B544;
   --on-accent:#04121C;
   --accent-soft:rgba(110,231,255,.13);
   --ring:#FFFFFF;
@@ -25,20 +25,20 @@
   --warn:#FBC75C; --warn-soft:rgba(251,199,92,.15);
   --toast-bg:rgba(238,243,253,.96); --toast-fg:#131A29;
   --scrim:rgba(3,5,12,.38);
-  --avatar-bg:linear-gradient(135deg,#6EE7FF,#8B7CFF);
+  --avatar-bg:#6EE7FF;
   --avatar-fg:#04121C;
   --r-lg:28px; --r-md:20px; --r-sm:14px;
   --sh-1:0 2px 12px rgba(0,0,0,.35);
   --sh-2:0 22px 64px rgba(0,0,0,.6);
   --sh-focus:0 0 0 4px var(--ring), 0 0 0 10px rgba(110,231,255,.28), 0 16px 44px rgba(0,0,0,.55);
-  --f-display:'Manrope',system-ui,sans-serif;
-  --f-text:'Roboto',system-ui,sans-serif;
+  --f-display:'Space Grotesk','Manrope',system-ui,sans-serif;
+  --f-text:'Manrope',system-ui,sans-serif;
 
   /* ── Fundo padrão: Nebulosa ── */
   --wp-base:#05070F;
-  --wp-a:rgba(96,86,255,.20);
+  --wp-a:rgba(56,189,248,.16);
   --wp-b:rgba(20,184,166,.13);
-  --wp-c:rgba(139,92,246,.15);
+  --wp-c:rgba(245,181,68,.10);
   --wp-stars:1;
   --wp-vig:rgba(2,3,9,.60);
 }
@@ -76,9 +76,9 @@ html[data-theme='light']{
   --sh-focus:0 0 0 4px var(--ring), 0 14px 38px rgba(26,115,232,.28);
   /* nebulosa pastel clara */
   --wp-base:#F4F6FA;
-  --wp-a:rgba(124,140,255,.15);
+  --wp-a:rgba(56,189,248,.14);
   --wp-b:rgba(45,212,191,.13);
-  --wp-c:rgba(168,85,247,.09);
+  --wp-c:rgba(245,181,68,.10);
   --wp-stars:0;
   --wp-vig:rgba(203,213,235,.38);
 }
@@ -149,7 +149,7 @@ body{
 .wp-b{width:1000px;height:780px;bottom:-340px;left:-300px;background:var(--wp-b);animation:drift-b 120s ease-in-out infinite alternate}
 .wp-c{width:720px;height:620px;top:36%;left:30%;background:var(--wp-c);opacity:.75;animation:drift-c 140s ease-in-out infinite alternate}
 .wp-stars{position:absolute;inset:0;width:100%;height:100%;opacity:var(--wp-stars);transition:opacity .6s ease}
-.wp-vignette{position:absolute;inset:0;background:radial-gradient(130% 100% at 50% 38%,transparent 52%,var(--wp-vig) 100%)}
+.wp-vignette{position:absolute;inset:0;box-shadow:inset 0 0 220px 60px var(--wp-vig)}
 @keyframes drift-a{to{transform:translate(-130px,90px) scale(1.1)}}
 @keyframes drift-b{to{transform:translate(150px,-80px) scale(1.08)}}
 @keyframes drift-c{to{transform:translate(-90px,-110px) scale(1.14)}}
@@ -159,22 +159,14 @@ body{
 .brand{display:flex;align-items:center;gap:16px}
 .logo{width:44px;height:44px}
 .brand-name{font-family:var(--f-display);font-weight:800;font-size:32px;letter-spacing:-.01em}
-/* gradiente cósmico na marca — só no escuro */
-html[data-theme='dark'] .brand-name{
-  background:linear-gradient(94deg,#F4F8FF 5%,#9BE8FF 55%,#BBA8FF 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
+/* marca sólida: nome em branco gelo, ponto orbital âmbar no logo */
+html[data-theme='dark'] .brand-name{color:#F4F8FF}
 .topbar-right{display:flex;align-items:center;gap:16px}
 
 .chip{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:26px;font-size:24px}
 .chip svg{width:26px;height:26px}
-.chip-soft{background:var(--surface);border:1px solid var(--line);color:var(--text-2);font-weight:500;box-shadow:var(--sh-1);backdrop-filter:blur(8px)}
-.chip-btn{
-  background:var(--surface);border:1px solid var(--line);color:var(--text);
-  font-family:var(--f-text);font-weight:500;font-size:24px;cursor:pointer;box-shadow:var(--sh-1);backdrop-filter:blur(8px)
-}
-.chip-btn:hover{background:var(--accent-soft)}
-#langChip{font-family:var(--f-display);font-weight:700}
+.chip-soft{background:var(--surface);border:1px solid var(--line);color:var(--text-2);font-weight:500;box-shadow:var(--sh-1);border:1px solid var(--line);color:var(--text);
+  font-family:var(--f-text);font-weight:500;font-size:24px;cursor:pointer;box-shadow:var(--sh-1);font-weight:700}
 #langChip span:last-child{min-width:34px;text-align:center}
 .avatar{
   width:52px;height:52px;border-radius:50%;background:var(--avatar-bg);color:var(--avatar-fg);
@@ -206,7 +198,7 @@ html[data-theme='dark'] .brand-name{
 .netcard-wrap{position:relative;margin-top:14px}
 .netcard{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
-  box-shadow:var(--sh-1);padding:26px 28px;backdrop-filter:blur(7px);cursor:pointer;
+  box-shadow:var(--sh-1);padding:26px 28px;cursor:pointer;
   display:flex;flex-direction:column;gap:16px;
 }
 .netcard-row{display:flex;align-items:center;gap:16px}
@@ -221,7 +213,7 @@ html[data-theme='dark'] .brand-name{
 .netcard-pop{
   position:absolute;top:calc(100% + 14px);right:0;width:100%;
   background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);
-  box-shadow:var(--sh-2);backdrop-filter:blur(20px);
+  box-shadow:var(--sh-2);
   padding:24px 28px;z-index:30;
   animation:pop-in .2s cubic-bezier(.2,.8,.2,1);
 }
@@ -255,7 +247,7 @@ html[data-theme='dark'] .brand-name{
 
 .tile{
   width:158px;height:184px;flex:none;border:1px solid var(--line);border-radius:var(--r-md);cursor:pointer;
-  background:var(--surface);box-shadow:var(--sh-1);backdrop-filter:blur(7px);
+  background:var(--surface);box-shadow:var(--sh-1);
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   padding:14px 8px 12px;gap:10px;
 }
@@ -268,7 +260,7 @@ html[data-theme='dark'] .brand-name{
 
 .module{
   width:426px;height:196px;flex:none;border:1px solid var(--line);border-radius:var(--r-md);cursor:pointer;
-  background:var(--surface);box-shadow:var(--sh-1);position:relative;backdrop-filter:blur(7px);
+  background:var(--surface);box-shadow:var(--sh-1);position:relative;
   display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
   padding:0 30px;gap:8px;text-align:left;
 }
@@ -308,7 +300,6 @@ button:focus{outline:none}
 .remote{
   position:absolute;right:44px;bottom:96px;width:280px;
   background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-2);
-  backdrop-filter:blur(18px);
   padding:20px;display:flex;flex-direction:column;align-items:center;gap:16px;z-index:40;
 }
 .remote-head{width:100%;display:flex;align-items:center;justify-content:space-between}
@@ -342,13 +333,13 @@ button:focus{outline:none}
 /* ══ OVERLAY + DRAWER LATERAL DE CONFIGURAÇÕES ══
    drawer na direita: a Home continua visível à esquerda */
 .overlay{
-  position:absolute;inset:0;background:var(--scrim);backdrop-filter:blur(2.5px);
+  position:absolute;inset:0;background:var(--scrim);
   display:flex;align-items:stretch;justify-content:flex-end;z-index:60
 }
 .drawer{
   width:640px;height:100%;background:var(--panel);border:1px solid var(--line);border-right:none;
   border-radius:var(--r-lg) 0 0 var(--r-lg);
-  box-shadow:var(--sh-2);backdrop-filter:blur(22px);
+  box-shadow:var(--sh-2);
   padding:30px 36px;display:flex;flex-direction:column;overflow:auto;
   animation:drawer-in .26s cubic-bezier(.2,.8,.2,1)
 }
@@ -384,4 +375,21 @@ button:focus{outline:none}
    cintilação vira brilho fixo e não há estrela cadente) */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ══ ENTRADA: revelação escalonada na chegada (D-pad/TV) ══ */
+@keyframes rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.topbar,.hero,.section,.hintbar{animation:rise-in .55s cubic-bezier(.2,.8,.2,1) backwards}
+.hero{animation-delay:.08s}
+.section{animation-delay:.16s}
+.section+.section{animation-delay:.24s}
+.hintbar{animation-delay:.32s}
+.rail .tile,.rail .module{animation:rise-in .5s cubic-bezier(.2,.8,.2,1) backwards}
+.rail>*:nth-child(1){animation-delay:.18s}.rail>*:nth-child(2){animation-delay:.24s}
+.rail>*:nth-child(3){animation-delay:.30s}.rail>*:nth-child(4){animation-delay:.36s}
+.rail>*:nth-child(5){animation-delay:.42s}.rail>*:nth-child(6){animation-delay:.48s}
+.rail>*:nth-child(7){animation-delay:.54s}.rail>*:nth-child(8){animation-delay:.60s}
+.clock-time,.clock-sec{font-family:var(--f-display)}
+@media (prefers-reduced-motion:reduce){
+  .topbar,.hero,.section,.hintbar,.rail .tile,.rail .module{animation:none!important}
 }

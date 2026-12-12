@@ -1,5 +1,7 @@
 # GalaxyOS
 
+<img src="logo.svg" width="72" alt="GalaxyOS logo">
+
 Protótipo e base de projeto para um **channel Roku** que funciona como ambiente de entretenimento próprio — launcher, games, web hub e connect — começando pela tela inicial.
 
 Este repo reúne as quatro peças do plano:
@@ -8,6 +10,12 @@ Este repo reúne as quatro peças do plano:
 2. **`roku/`** — **Fase 1: o channel de verdade** em BrightScript + SceneGraph (Home Deep Space, feed do Hub v0 com **atualização automática de conteúdo**, PT/EN, rungs 1 e 3 verificados).
 3. **`skills/`** — as 4 skills do autor (projects · design · security · theskill/craftsmanship) **adaptadas para a área Roku**, que passam a guiar o desenvolvimento do channel.
 4. **`docs/` + `brain/`** — a pesquisa verificada nas fontes oficiais da Roku e a memória do projeto (decisões ADR, device-info, tasks).
+
+![GalaxyOS Home — Deep Space](docs/screenshots/home-en.png)
+
+![GalaxyOS Home — tema claro](docs/screenshots/home-light.png)
+
+![Configurações](docs/screenshots/settings.png)
 
 ---
 
@@ -51,7 +59,7 @@ npm test             # contrato do feed (29 fixtures + JSON publicado)
 cd src && zip -r ../galaxyos-channel.zip manifest source components images   # zip de sideload
 ```
 
-Zip pronto pra sideload: **`galaxyos-roku-channel-v0.2.zip`** (com o atualizador de conteúdo).
+Para gerar o zip de sideload (v0.2, com o atualizador de conteúdo), rode o comando `zip` acima — o arquivo não é versionado no repo.
 
 ---
 
