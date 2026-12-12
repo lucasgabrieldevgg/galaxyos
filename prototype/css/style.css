@@ -165,8 +165,9 @@ html[data-theme='dark'] .brand-name{color:#F4F8FF}
 
 .chip{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:26px;font-size:24px}
 .chip svg{width:26px;height:26px}
-.chip-soft{background:var(--surface);border:1px solid var(--line);color:var(--text-2);font-weight:500;box-shadow:var(--sh-1);border:1px solid var(--line);color:var(--text);
-  font-family:var(--f-text);font-weight:500;font-size:24px;cursor:pointer;box-shadow:var(--sh-1);font-weight:700}
+.chip-soft{background:var(--surface);border:1px solid var(--line);color:var(--text-2);font-weight:500;box-shadow:var(--sh-1)}
+.chip-btn{background:var(--surface);border:1px solid var(--line);color:var(--text);
+  font-family:var(--f-text);font-weight:700;cursor:pointer;box-shadow:var(--sh-1)}
 #langChip span:last-child{min-width:34px;text-align:center}
 .avatar{
   width:52px;height:52px;border-radius:50%;background:var(--avatar-bg);color:var(--avatar-fg);
@@ -392,4 +393,31 @@ button:focus{outline:none}
 .clock-time,.clock-sec{font-family:var(--f-display)}
 @media (prefers-reduced-motion:reduce){
   .topbar,.hero,.section,.hintbar,.rail .tile,.rail .module{animation:none!important}
+}
+
+/* ══ refinamento UX: estados, ritmo de foco, performance (identidade intacta) ══ */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.bezel-label{color:#8A93A3}
+.wallpaper{contain:strict}
+.wp-blob{filter:blur(80px)}
+.greeting{letter-spacing:.01em}
+.user-name{text-wrap:balance}
+.section-label{letter-spacing:.01em}
+.chip-btn{transition:transform .16s var(--ease),box-shadow .16s var(--ease),border-color .16s var(--ease),background .16s var(--ease)}
+.chip-btn:hover,.netcard:hover{border-color:var(--accent-soft)}
+.chip-btn:active,.tile:active,.module:active,.seg-btn:active,.icon-btn:active{transform:scale(.97)}
+.focused{transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.focused.netcard{border-color:var(--accent)}
+.tile-glyph{transition:transform .16s var(--ease)}
+.tile,.module,.icon-btn,.seg-btn,.netcard{transition:transform .16s var(--ease),box-shadow .16s var(--ease),background .16s var(--ease),border-color .16s var(--ease)}
+.seg-btn:hover{color:var(--text);border-color:var(--accent-soft)}
+.seg-btn.active:hover{color:var(--on-accent)}
+.icon-btn:hover{color:var(--text)}
+.dp-btn:hover{color:var(--text)}
+.module-desc{max-width:34ch}
+.about-text{max-width:62ch}
+::selection{background:var(--accent-soft)}
+@media (prefers-reduced-motion:reduce){
+  .chip-btn:active,.tile:active,.module:active,.seg-btn:active,.icon-btn:active{transform:none}
+  .wp-blob{animation:none!important}
 }

@@ -302,6 +302,8 @@ function syncSegmented() {
     b.classList.toggle('active', b.dataset.theme === state.theme));
   $$('[data-wall].seg-btn').forEach(b =>
     b.classList.toggle('active', b.dataset.wall === state.wall));
+  /* acessibilidade: radiogroups refletem o estado visual em aria-checked */
+  $$('.seg-btn').forEach(b => b.setAttribute('aria-checked', b.classList.contains('active')));
 }
 
 /* ───────────────────── aparência: tema + fundo ───────────────────── */
