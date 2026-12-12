@@ -1,122 +1,124 @@
+[🇧🇷 Português](README.pt-BR.md)
+
 # GalaxyOS
 
 <img src="logo.svg" width="72" alt="GalaxyOS logo">
 
-Protótipo e base de projeto para um **channel Roku** que funciona como ambiente de entretenimento próprio — launcher, games, web hub e connect — começando pela tela inicial.
+Prototype and project base for a **Roku channel** that works as its own entertainment environment — launcher, games, web hub and connect — starting from the home screen.
 
-Este repo reúne as quatro peças do plano:
+This repo brings together the four pieces of the plan:
 
-1. **`prototype/`** — a versão teste web da Home (v0.3), navegável por setas como um controle real, bilíngue PT/EN, estática (HTML/CSS/JS puro, sem build). Também serve o **feed do canal** (`prototype/feeds/modules.json`).
-2. **`roku/`** — **Fase 1: o channel de verdade** em BrightScript + SceneGraph (Home Deep Space, feed do Hub v0 com **atualização automática de conteúdo**, PT/EN, rungs 1 e 3 verificados).
-3. **`skills/`** — as 4 skills do autor (projects · design · security · theskill/craftsmanship) **adaptadas para a área Roku**, que passam a guiar o desenvolvimento do channel.
-4. **`docs/` + `brain/`** — a pesquisa verificada nas fontes oficiais da Roku e a memória do projeto (decisões ADR, device-info, tasks).
+1. **`prototype/`** — the web test version of the Home (v0.3), navigable with arrow keys like a real remote, bilingual PT/EN, static (plain HTML/CSS/JS, no build). It also serves the **channel feed** (`prototype/feeds/modules.json`).
+2. **`roku/`** — **Phase 1: the real channel** in BrightScript + SceneGraph (Home Deep Space, Hub v0 feed with **automatic content updates**, PT/EN, rungs 1 and 3 verified).
+3. **`skills/`** — the author's 4 skills (projects · design · security · theskill/craftsmanship) **adapted to the Roku area**, which now guide the channel's development.
+4. **`docs/` + `brain/`** — research verified against Roku's official sources and the project's memory (ADR decisions, device-info, tasks).
 
 ![GalaxyOS Home — Deep Space](docs/screenshots/home-en.png)
 
-![GalaxyOS Home — tema claro](docs/screenshots/home-light.png)
+![GalaxyOS Home — light theme](docs/screenshots/home-light.png)
 
-![Configurações](docs/screenshots/settings.png)
+![Settings](docs/screenshots/settings.png)
 
 ---
 
-## O protótipo (v0.3 — Só Home)
+## The prototype (v0.3 — Home only)
 
-Visual **escuro "Deep Space"** — fundo padrão **Nebulosa** (nebulosas em movimento + ~210 estrelas cintilando em canvas + estrela cadente ocasional), variantes **Aurora** e **Limpo**, e o tema **claro minimal estilo Google TV** (v0.1) preservado — tudo em **Configurações → Aparência** · palco fixo **1920×1080** com moldura de TV · **foco = cursor** (setas navegam, Enter = OK, Backspace/Esc = Voltar) · relógio ao vivo com data por locale · **card de rede compacto** (nome + status; sinal/IP/latência num submenu que abre com OK) · 8 atalhos · 4 módulos (Jogos, Web Hub e Connect como "Em breve"; Configurações funcional) · **Configurações em drawer lateral** (desliza da direita, Home continua visível; fecha com ✕, Back ou clique fora) · **controle na tela** (D-pad clicável, para testar no celular) · idioma, tema e fundo persistidos em `localStorage` · `prefers-reduced-motion` respeitado (estrelas fixas, sem estrela cadente).
+Dark **"Deep Space"** look — default **Nebula** wallpaper (moving nebulae + ~210 twinkling canvas stars + an occasional shooting star), **Aurora** and **Clean** variants, and the **light minimal theme in Google TV style** (v0.1) preserved — all under **Settings → Appearance** · fixed **1920×1080** stage with a TV bezel · **focus = cursor** (arrows navigate, Enter = OK, Backspace/Esc = Back) · live clock with locale date · **compact network card** (name + status; signal/IP/latency in a submenu opened with OK) · 8 shortcuts · 4 modules (Games, Web Hub and Connect as "Coming soon"; Settings functional) · **Settings in a side drawer** (slides in from the right, Home stays visible; closes with ✕, Back or a click outside) · **on-screen remote** (clickable D-pad, for testing on the phone) · language, theme and wallpaper persisted in `localStorage` · `prefers-reduced-motion` respected (fixed stars, no shooting star).
 
-### Testar agora
+### Try it now
 
-- **🚀 Ao vivo no GitHub Pages**: **https://lucasgabrieldevgg.github.io/galaxyos/**
+- **🚀 Live on GitHub Pages**: **https://lucasgabrieldevgg.github.io/galaxyos/**
 - **Repo**: https://github.com/lucasgabrieldevgg/galaxyos
-- **Direto do disco**: abra `prototype/index.html` em qualquer navegador.
-- **Servindo** (recomendado, fontes via Google Fonts): `cd prototype && python3 -m http.server 8901` → `http://localhost:8901`.
+- **Straight from disk**: open `prototype/index.html` in any browser.
+- **Serving it** (recommended, fonts via Google Fonts): `cd prototype && python3 -m http.server 8901` → `http://localhost:8901`.
 
 ### Deploy
 
-O workflow incluído (`.github/workflows/pages.yml`) publica a pasta `prototype/` no **GitHub Pages** automaticamente:
+The included workflow (`.github/workflows/pages.yml`) publishes the `prototype/` folder to **GitHub Pages** automatically:
 
-1. Crie um repo (ex.: `galaxyos`) e suba o conteúdo desta pasta.
-2. No GitHub: **Settings → Pages → Source: GitHub Actions**.
-3. A cada push na `main`, o protótipo entra no ar em `https://SEU-USUARIO.github.io/galaxyos/`.
+1. Create a repo (e.g. `galaxyos`) and push this folder's contents.
+2. On GitHub: **Settings → Pages → Source: GitHub Actions**.
+3. On every push to `main`, the prototype goes live at `https://YOUR-USER.github.io/galaxyos/`.
 
-**Vercel** (alternativa igualmente gratuita): importe o repo, defina **Root Directory = `prototype`** — pronto, sem build. Plano **Hobby** verificado em 24/10/2026 na página oficial de preços: **$0/mês** para uso pessoal/não-comercial, **100 GB de tráfego/mês**, 1M de requests, domínio próprio suportado. O GitHub Pages segue como padrão por dispensar qualquer configuração; nota para o futuro: **WebSocket persistente (Connect) não roda** no serverless da Vercel — nessa fase, avaliar Render/Railway/Fly ou um VPS.
+**Vercel** (an equally free alternative): import the repo, set **Root Directory = `prototype`** — done, no build. The **Hobby** plan was verified on 2026-10-24 on the official pricing page: **$0/month** for personal/non-commercial use, **100 GB of traffic/month**, 1M requests, custom domain supported. GitHub Pages remains the default for needing no configuration at all; note for the future: a **persistent WebSocket (Connect) does not run** on Vercel's serverless — in that phase, evaluate Render/Railway/Fly or a VPS.
 
 ---
 
-## Fase 1 — o canal Roku (novo)
+## Phase 1 — the Roku channel (new)
 
-O **channel em BrightScript + SceneGraph** que recria a Home Deep Space na TV, com a pesquisa dos últimos dias aplicada (tamanhos de arte medidos no sample oficial, safe zones FHD, protocolo `onKeyEvent`, Task + `roUrlTransfer` fora do render thread):
+The **BrightScript + SceneGraph channel** that recreates the Deep Space Home on the TV, with the last few days of research applied (art sizes measured from the official sample, FHD safe zones, the `onKeyEvent` protocol, Task + `roUrlTransfer` off the render thread):
 
-- **Home Deep Space**: fundo nebulosa (mesma paleta do protótipo), saudação por hora, relógio (24h PT / 12h EN), card de rede, **rail de 4 módulos** com foco em ring ciano + escala, painel de detalhe e hintbar — tudo ≥ 24px e dentro do action-safe.
-- **Feed do “Hub v0” com atualização automática**: o canal busca `feeds/modules.json` aqui do Pages, **valida tudo** (whitelist de ids, limites de tamanho, tipos — fail-closed) e cai num **fallback offline** embutido se a rede falhar. **Atualiza sozinho**: re-checa o feed a cada 15 min com o canal aberto (ou **OK em Configurações** para forçar) — se `meta.version` subiu, re-renderiza o rail e mostra toast “Conteúdo atualizado”, **sem reinstalar nada** (ADR-0006: conteúdo é OTA; código muda com `npm run deploy`, in-place; na Store futura a Roku distribui sozinha).
-- **Idioma PT/EN** trocado com a tecla `*` (options) e persistido no registro da TV.
-- **Verificação**: rung 1 (`bsc` compila com zero erros) e rung 3-lite (contrato do feed: 29/29 fixtures hostis, incluindo o meta) — **rung 4/5 (smoke na AOC 43S5155) é o próximo passo**, guia completo em `docs/fase1-tv.md`.
+- **Deep Space Home**: nebula wallpaper (same palette as the prototype), greeting by time of day, clock (24h PT / 12h EN), network card, **rail of 4 modules** with a cyan focus ring + scale, detail panel and hintbar — everything ≥ 24px and inside the action-safe area.
+- **Hub v0 feed with automatic updates**: the channel fetches `feeds/modules.json` from Pages, **validates everything** (id whitelist, size limits, types — fail-closed) and falls back to an embedded **offline fallback** if the network fails. **It updates itself**: it re-checks the feed every 15 min while the channel is open (or press **OK in Settings** to force it) — if `meta.version` went up, it re-renders the rail and shows a "Content updated" toast, **without reinstalling anything** (ADR-0006: content is OTA; code changes with `npm run deploy`, in place; in the future Store, Roku distributes it automatically).
+- **PT/EN language** switched with the `*` (options) key and persisted in the TV registry.
+- **Verification**: rung 1 (`bsc` compiles with zero errors) and rung 3-lite (feed contract: 29/29 hostile fixtures, including the meta) — **rung 4/5 (smoke test on the AOC 43S5155) is the next step**, full guide in `docs/fase1-tv.md`.
 
 ```bash
 cd roku
-npm install          # brighterscript 0.73.8 + roku-deploy 3.18.4 (pinados)
-npm run compile      # bsc — zero erros
-npm test             # contrato do feed (29 fixtures + JSON publicado)
-cd src && zip -r ../galaxyos-channel.zip manifest source components images   # zip de sideload
+npm install          # brighterscript 0.73.8 + roku-deploy 3.18.4 (pinned)
+npm run compile      # bsc — zero errors
+npm test             # feed contract (29 fixtures + published JSON)
+cd src && zip -r ../galaxyos-channel.zip manifest source components images   # sideload zip
 ```
 
-Para gerar o zip de sideload (v0.2, com o atualizador de conteúdo), rode o comando `zip` acima — o arquivo não é versionado no repo.
+To generate the sideload zip (v0.2, with the content updater), run the `zip` command above — the file is not versioned in the repo.
 
 ---
 
-## As skills adaptadas para Roku
+## The Roku-adapted skills
 
-| Skill original | Versão Roku | O que mudou de fato |
-| --- | --- | --- |
-| `projects` | `skills/roku-projects` | Intake com as perguntas de Roku (sideload vs Store, tier do device, 512 MB); stack boring padrão (BrightScript + SceneGraph + BrighterScript); **smoke test na TV de verdade** (compila → sideload → abre → logs limpos no `telnet :8085`); `brain/device-info.md` como memória do hardware; gate de certificação |
-| `design` | `skills/roku-design` | Contract para **10-foot UI**: foco é o cursor, mínimo 24 px a 1080p, bans de TV (hover, grid denso, contraste de monitor, overscan), famílias de macroestrutura de TV, gates de 7 eixos recalibrados e o **sofa test** como asserção final |
-| `security` | `skills/roku-security` | Triângulo de confiança (channel–Hub–companion); top 10 do ecossistema (Hub como proxy aberto/SSRF, pairing fraco, segredos no package extraível, feed como input hostil); regra dura: **o channel nunca emite ECP** (Static Analysis bloqueia a publicação) |
-| `theskill/craftsmanship` | `skills/roku-craft` | Escada de verificação no lugar do TDD puro (compila → unit → contrato do feed → smoke na TV → sessão adversarial no sofá); taxonomia de slop BrightScript (observer rot, thread abuse, focus after async...); checklist de review SceneGraph e orçamento de memória |
+| Original skill | Roku version | What actually changed |
+|---|---|---|
+| `projects` | `skills/roku-projects` | Intake with Roku questions (sideload vs Store, device tier, 512 MB); boring default stack (BrightScript + SceneGraph + BrighterScript); **smoke test on the real TV** (compile → sideload → open → clean logs on `telnet :8085`); `brain/device-info.md` as hardware memory; certification gate |
+| `design` | `skills/roku-design` | Contract for **10-foot UI**: focus is the cursor, minimum 24px at 1080p, TV bans (hover, dense grids, monitor contrast, overscan), TV macrostructure families, 7-axis gates recalibrated and the **sofa test** as the final assertion |
+| `security` | `skills/roku-security` | Trust triangle (channel–Hub–companion); top 10 of the ecosystem (Hub as open proxy/SSRF, weak pairing, secrets in the extractable package, feed as hostile input); hard rule: **the channel never emits ECP** (Static Analysis blocks publication) |
+| `theskill/craftsmanship` | `skills/roku-craft` | Verification ladder instead of pure TDD (compile → unit → feed contract → smoke on TV → adversarial sofa session); BrightScript slop taxonomy (observer rot, thread abuse, focus after async...); SceneGraph review checklist and memory budget |
 
-Para usar como skills num agente (Claude Code, GLM, Cursor): copie cada pasta `skills/roku-*` para o diretório de skills do seu host. Elas também funcionam como convenção escrita do repo — os gates e contratos valem mesmo lidas direto.
+To use them as skills in an agent (Claude Code, GLM, Cursor): copy each `skills/roku-*` folder into your host's skills directory. They also work as a written convention for the repo — the gates and contracts hold even when read directly.
 
 ---
 
-## Pesquisa verificada (docs/research-roku.md)
+## Research verified (docs/research-roku.md)
 
-O que a pesquisa nas fontes oficiais já travou de decisão:
+What the research in official sources has already locked in as decisions:
 
-- **RSG 2.0 (TypeScript, MIT) é real** — beta público **29/10/2026**, mas apps RSG 2.0 ainda não podem ir pra Store. Decisão: começar em BrightScript + SceneGraph e avaliar o beta em 5 dias antes de qualquer aposta.
-- **Publicar é grátis** (conta dev gratuita); certificação exige testes em múltiplos devices, APIs não-deprecadas e os assets de Store.
-- **ECP mudou**: apps **não podem emitir ECP** de dentro do channel (bloqueio automático de publicação) → o celular-controle do Connect vai pelo **Hub** (WebSocket + pairing), nunca por ECP interno.
-- Sem WebView no SDK → **Web Hub por adaptadores** (JSON → UI nativa), o modelo Netflix/Twitch.
-- Package fechado → Games com **jogos como dados** (manifests JSON interpretados por motor genérico).
+- **RSG 2.0 (TypeScript, MIT) is real** — public beta **2026-10-29**, but RSG 2.0 apps cannot go to the Store yet. Decision: start in BrightScript + SceneGraph and evaluate the beta in 5 days before any bet.
+- **Publishing is free** (free dev account); certification requires testing on multiple devices, non-deprecated APIs and Store assets.
+- **ECP changed**: apps **cannot emit ECP** from inside the channel (automatic publication block) → the phone-as-remote for Connect will go through the **Hub** (WebSocket + pairing), never through internal ECP.
+- No WebView in the SDK → **Web Hub via adapters** (JSON → native UI), the Netflix/Twitch model.
+- Closed package → Games with **games as data** (JSON manifests interpreted by a generic engine).
 
 ## Roadmap
 
-- **Fase 1** — ✅ scaffold do channel (Home, feed Hub v0, PT/EN) · ✅ atualizador de conteúdo OTA (canal v0.2, ADR-0006) · ⬜ smoke na TV: **`docs/fase1-tv.md`**.
-- **Fase 2** — GalaxyOS Hub: API mínima (Vercel) + módulo Jogos (RowList virtualizado, jogos como dados).
-- **Fase 3** — Web Hub: adaptadores JSON → UI nativa.
-- **Fase 4** — Connect: pairing pelo Hub (WebSocket — host dedicado), companion **Linux Mint XFCE** (systemd + Chromium headless).
-- **29/10/2026** — avaliar o beta do **RSG 2.0** (fila #1 do research).
+- **Phase 1** — ✅ scaffold of the channel (Home, Hub v0 feed, PT/EN) · ✅ OTA content updater (channel v0.2, ADR-0006) · ⬜ smoke test on the TV: **`docs/fase1-tv.md`**.
+- **Phase 2** — GalaxyOS Hub: minimal API (Vercel) + Games module (virtualized RowList, games as data).
+- **Phase 3** — Web Hub: JSON adapters → native UI.
+- **Phase 4** — Connect: pairing through the Hub (WebSocket — dedicated host), **Linux Mint XFCE** companion (systemd + headless Chromium).
+- **2026-10-29** — evaluate the **RSG 2.0** beta (queue #1 of the research).
 
-## Estrutura
+## Structure
 
 ```
 galaxyos/
-├── .github/workflows/pages.yml   # deploy do protótipo + feeds no GitHub Pages
-├── prototype/                    # versão teste web (sem build) + feeds/
+├── .github/workflows/pages.yml   # deploys the prototype + feeds to GitHub Pages
+├── prototype/                    # web test version (no build) + feeds/
 │   ├── index.html
 │   ├── css/style.css
 │   ├── js/app.js
-│   └── feeds/modules.json         # feed do canal (Hub v0)
-├── roku/                          # Fase 1 — o channel de verdade
+│   └── feeds/modules.json        # channel feed (Hub v0)
+├── roku/                         # Phase 1 — the real channel
 │   ├── src/
-│   │   ├── manifest               # ui_resolutions=fhd, artes oficiais
-│   │   ├── source/                # Main.brs · config.brs · feed-validate.brs
-│   │   ├── components/            # HomeScene · ModuleTile · FeedTask
-│   │   └── images/                 # nebulosa, splashs e posters (specs medidas)
-│   ├── tests/feed-contract.js     # contrato do feed (fixtures hostis)
+│   │   ├── manifest              # ui_resolutions=fhd, official art
+│   │   ├── source/               # Main.brs · config.brs · feed-validate.brs
+│   │   ├── components/           # HomeScene · ModuleTile · FeedTask
+│   │   └── images/               # nebula, splash screens and posters (measured specs)
+│   ├── tests/feed-contract.js    # feed contract (hostile fixtures)
 │   ├── package.json · bsconfig.json
-├── brain/                         # memória: context · device-info · tasks · decisions/
-├── skills/                         # roku-projects · roku-design · roku-security · roku-craft
+├── brain/                        # memory: context · device-info · tasks · decisions/
+├── skills/                       # roku-projects · roku-design · roku-security · roku-craft
 └── docs/
-    ├── research-roku.md           # fatos verificados + fila (agora com §8 Fase 1)
-    ├── research/fase1-notes.md    # notas da coleta (eixos + ledger)
-    ├── fase1-tv.md                # guia de sideload e smoke na AOC 43S5155
-    └── screenshots/                # estados validados do protótipo
+    ├── research-roku.md          # verified facts + queue (now with §8 Phase 1)
+    ├── research/fase1-notes.md   # collection notes (axes + ledger)
+    ├── fase1-tv.md               # sideload and smoke-test guide on the AOC 43S5155
+    └── screenshots/              # validated states of the prototype
 ```

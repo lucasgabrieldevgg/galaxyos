@@ -124,6 +124,10 @@ function fitStage() {
     `translate(-50%, -50%) scale(${s})`;
 }
 window.addEventListener('resize', fitStage);
+window.addEventListener('load', fitStage);
+window.addEventListener('orientationchange', fitStage);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', fitStage);
+setTimeout(fitStage, 350); /* viewport mobile pode assentar apos o 1o paint */
 
 /* ───────────────────── foco = cursor ───────────────────── */
 
