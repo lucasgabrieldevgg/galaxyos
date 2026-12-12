@@ -527,3 +527,6 @@ button:focus{outline:none}
 .focused{animation:vv-foco 2.4s ease-in-out infinite}
 @keyframes vv-foco{0%,100%{box-shadow:var(--sh-focus)}50%{box-shadow:0 0 0 16px rgba(125,211,252,.42),0 18px 44px rgba(0,0,0,.45)}}
 @media (prefers-reduced-motion:reduce){.clock::after{display:none}.focused{animation:none!important}}
+
+/* causa-raiz 20261212b: loops da primeira dobra nunca pausados por gate JS */
+@media (prefers-reduced-motion:no-preference){.clock::after,.focused,.logo .orbit,.wp-a,.wp-b,.wp-c,.dot-ok{animation-play-state:running}}
