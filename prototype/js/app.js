@@ -97,6 +97,9 @@ const toastEl      = $('#toast');
 const netcard      = $('#netcard');
 const netPop       = $('#netDetails');
 const heroEl       = $('.hero');
+const cometEl      = $('#focusComet');
+const REDUCED      = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cometAnim      = null;
 let toastTimer = null;
 
 function toast(msg) {
@@ -130,9 +133,11 @@ function focusables() {
 }
 
 function setFocus(el, silent) {
+  const prev = $('.focused');
   $$('.focused').forEach(n => n.classList.remove('focused'));
   if (!el) return;
   el.classList.add('focused');
+  if (prev && prev !== el && !silent) launchComet(prev, el);
   el.focus({ preventScroll: true });
   if (el !== netcard) closeNetcard();   /* submenu de rede fecha ao sair do card */
   if (!silent) blip(el);
@@ -142,6 +147,29 @@ function setFocus(el, silent) {
 function blip(el) {
   el.style.transition = 'none';
   requestAnimationFrame(() => { el.style.transition = ''; });
+}
+
+
+/* foco-cometa: um ponto de luz viaja em arco do alvo anterior ao novo —
+   o cursor do D-pad ganha trajetória, não só teleporte. WAAPI, só
+   transform/opacity; desligado em reduced-motion. */
+function launchComet(fromEl, toEl) {
+  if (REDUCED || !cometEl || !cometEl.animate) return;
+  const sr = stage.getBoundingClientRect();
+  const scale = sr.width / 1920 || 1;
+  const pt = (el) => {
+    const r = el.getBoundingClientRect();
+    return { x: (r.left + r.width / 2 - sr.left) / scale - 9,
+             y: (r.top + r.height / 2 - sr.top) / scale - 9 };
+  };
+  const a = pt(fromEl), b = pt(toEl);
+  if (Math.hypot(b.x - a.x, b.y - a.y) < 24) return;
+  if (cometAnim) cometAnim.cancel();
+  cometAnim = cometEl.animate([
+    { transform: `translate(${a.x}px, ${a.y}px) scale(.55)`, opacity: 0 },
+    { transform: `translate(${(a.x + b.x) / 2}px, ${Math.min(a.y, b.y) - 42}px) scale(1.25)`, opacity: 1, offset: .45 },
+    { transform: `translate(${b.x}px, ${b.y}px) scale(.4)`, opacity: 0 }
+  ], { duration: 400, easing: 'cubic-bezier(.22,1,.36,1)' });
 }
 
 function center(el) {
@@ -347,7 +375,13 @@ function renderClock() {
   }).format(now);
 
   $('#clockTime').textContent = time;
-  $('#clockSec').textContent = sec;
+  const secEl = $('#clockSec');
+  if (secEl.textContent !== sec && !REDUCED) {
+    secEl.classList.remove('tick');
+    void secEl.offsetWidth; /* reinicia a animação do tick */
+    secEl.classList.add('tick');
+  }
+  secEl.textContent = sec;
   $('#clockDate').textContent = date.charAt(0).toUpperCase() + date.slice(1);
 
   const h = now.getHours();
@@ -493,6 +527,24 @@ $('[data-action="ok"]', remote).addEventListener('click', (e) => {
   e.stopPropagation(); activate($('.focused')); });
 $('[data-action="back"]', remote).addEventListener('click', (e) => {
   e.stopPropagation(); back(); });
+
+
+/* parallax contido do wallpaper com o mouse (TV usa D-pad; isto é só
+   profundidade pra quem abre no navegador) — rAF com throttle. */
+if (!REDUCED && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const wallpaper = $('.wallpaper');
+  let px = 0, py = 0, rafPending = false;
+  document.addEventListener('pointermove', (e) => {
+    px = (e.clientX / window.innerWidth - .5) * -14;
+    py = (e.clientY / window.innerHeight - .5) * -10;
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => {
+      rafPending = false;
+      wallpaper.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) scale(1.03)`;
+    });
+  }, { passive: true });
+}
 
 /* ───────────────────── boot ───────────────────── */
 

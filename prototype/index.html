@@ -36,8 +36,10 @@
       <div class="brand">
         <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
           <circle cx="24" cy="24" r="9" fill="var(--accent)"/>
-          <ellipse cx="24" cy="24" rx="20" ry="8" fill="none" stroke="var(--accent)" stroke-width="2.4" opacity=".55" transform="rotate(-24 24 24)"/>
-          <circle cx="41.5" cy="17.5" r="3.2" fill="#F5B544"/>
+          <g class="orbit">
+            <ellipse cx="24" cy="24" rx="20" ry="8" fill="none" stroke="var(--accent)" stroke-width="2.4" opacity=".55" transform="rotate(-24 24 24)"/>
+            <circle cx="41.5" cy="17.5" r="3.2" fill="#F5B544"/>
+          </g>
         </svg>
         <span class="brand-name">GalaxyOS</span>
         <span class="chip chip-soft" data-i18n="versionChip">v0.3 · protótipo web</span>
@@ -240,6 +242,7 @@
     </div>
 
     <!-- ══ TOAST ══ -->
+    <div class="focus-comet" id="focusComet" aria-hidden="true"></div>
     <div class="toast" id="toast" role="status" hidden></div>
 
   </div>

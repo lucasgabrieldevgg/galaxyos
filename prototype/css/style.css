@@ -421,3 +421,99 @@ button:focus{outline:none}
   .chip-btn:active,.tile:active,.module:active,.seg-btn:active,.icon-btn:active{transform:none}
   .wp-blob{animation:none!important}
 }
+
+/* ══ animação nível prêmio: boot orbital, foco-cometa, rails em 3D ══
+   Assinatura GalaxyOS: tudo orbita — o foco viaja como cometa entre
+   os alvos, o satélite gira no logo, os tiles pousam virando. */
+:root{--spring:cubic-bezier(.22,1.3,.36,1)}
+.wallpaper{animation:wall-settle 2.2s var(--ease) backwards}
+@keyframes wall-settle{from{transform:scale(1.07);opacity:.55}to{transform:scale(1);opacity:1}}
+.logo .orbit{transform-box:fill-box;transform-origin:center;animation:orbit-spin 14s linear infinite}
+@keyframes orbit-spin{to{transform:rotate(360deg)}}
+.brand-name{animation:name-in .9s .25s var(--ease) backwards}
+@keyframes name-in{from{opacity:0;transform:translateX(-18px);letter-spacing:.06em}to{opacity:1;transform:none;letter-spacing:-.01em}}
+/* hero coreografado: saudação, nome, relógio e rede em tempos próprios */
+.greeting{animation:hero-rise .7s .30s var(--ease) backwards}
+.user-name{animation:hero-rise .8s .42s var(--ease) backwards}
+.clock{animation:clock-in 1s .55s var(--ease) backwards}
+@keyframes hero-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes clock-in{from{opacity:0;transform:translateY(34px) scale(.985);letter-spacing:.01em}to{opacity:1;transform:none}}
+.clock-date{animation:hero-rise .7s .78s var(--ease) backwards}
+.clock-sec.tick{animation:sec-tick .45s var(--spring)}
+@keyframes sec-tick{0%{transform:translateY(0)}35%{transform:translateY(-5px)}100%{transform:translateY(0)}}
+.netcard-wrap{animation:net-in .85s .70s var(--ease) backwards}
+@keyframes net-in{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+.netcard{transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .25s var(--ease)}
+.netcard:hover{transform:translateY(-3px)}
+.netcard-pop{transform-origin:50% 0;animation:pop-spring .42s var(--spring)}
+@keyframes pop-spring{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
+.netcard-pop .netcard-row{animation:hero-rise .45s var(--ease) backwards}
+.netcard-pop .netcard-row:nth-child(1){animation-delay:.06s}
+.netcard-pop .netcard-row:nth-child(2){animation-delay:.13s}
+.netcard-pop .netcard-row:nth-child(3){animation-delay:.20s}
+.netcard-pop .bars i{transform-origin:50% 100%;animation:bar-grow .5s var(--spring) backwards}
+.netcard-pop .bars i:nth-child(1){animation-delay:.10s}.netcard-pop .bars i:nth-child(2){animation-delay:.16s}
+.netcard-pop .bars i:nth-child(3){animation-delay:.22s}.netcard-pop .bars i:nth-child(4){animation-delay:.28s}
+@keyframes bar-grow{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+/* rótulos de seção: linha orbital se desenhando */
+.section-label{position:relative;display:inline-block;padding-right:14px}
+.section-label::after{content:"";position:absolute;left:0;bottom:-7px;height:3px;width:100%;border-radius:99px;
+  background:var(--accent);opacity:.75;transform:scaleX(0);transform-origin:0 50%;
+  animation:orbit-line .9s 1s var(--ease) forwards}
+@keyframes orbit-line{to{transform:scaleX(1)}}
+/* rails: tiles pousam virando em 3D, módulos deslizam alternados */
+.rail{perspective:1400px}
+.rail .tile{animation:tile-land .75s var(--spring) backwards}
+@keyframes tile-land{from{opacity:0;transform:translateY(44px) rotateX(38deg) scale(.92)}to{opacity:1;transform:none}}
+.rail .module{animation:module-in .8s var(--ease) backwards}
+.rail>*:nth-child(1){animation-delay:.55s}.rail>*:nth-child(2){animation-delay:.63s}
+.rail>*:nth-child(3){animation-delay:.71s}.rail>*:nth-child(4){animation-delay:.79s}
+.rail>*:nth-child(5){animation-delay:.87s}.rail>*:nth-child(6){animation-delay:.95s}
+.rail>*:nth-child(7){animation-delay:1.03s}.rail>*:nth-child(8){animation-delay:1.11s}
+#railModules>*:nth-child(1){animation-delay:.95s}#railModules>*:nth-child(2){animation-delay:1.05s}
+#railModules>*:nth-child(3){animation-delay:1.15s}#railModules>*:nth-child(4){animation-delay:1.25s}
+.rail .module:nth-child(odd){animation-name:module-in-l}
+@keyframes module-in{from{opacity:0;transform:translateX(56px)}to{opacity:1;transform:none}}
+@keyframes module-in-l{from{opacity:0;transform:translateX(-56px)}to{opacity:1;transform:none}}
+/* foco = cursor orbital: elevação maior, glifo e ícone reagem */
+.focused{transform:translateY(-5px) scale(1.06)}
+.focused .tile-glyph{transform:translateY(-4px) scale(1.06) rotate(-2.5deg)}
+.tile-glyph{transition:transform .3s var(--spring)}
+.module-icon{transition:transform .35s var(--spring),color .25s var(--ease)}
+.focused .module-icon{transform:translateY(-3px) scale(1.14) rotate(-4deg);color:var(--accent-2)}
+.module-badge{transition:transform .3s var(--spring)}
+.focused .module-badge{transform:scale(1.1) rotate(2deg)}
+.focused .chev{transform:translateY(2px)}
+.tile:hover,.module:hover{transform:translateY(-4px) scale(1.025)}
+.tile.focused:hover,.module.focused:hover{transform:translateY(-5px) scale(1.06)}
+/* o cometa que viaja entre alvos do D-pad (JS posiciona via WAAPI) */
+.focus-comet{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;z-index:70;
+  background:var(--accent-2);box-shadow:0 0 18px 5px rgba(245,181,68,.55),0 0 44px 14px rgba(110,231,255,.28);
+  opacity:0;pointer-events:none}
+/* drawer, controle e toast com molas próprias; seções em cascata */
+.drawer{animation:drawer-spring .5s var(--ease)}
+@keyframes drawer-spring{from{transform:translateX(120px);opacity:0}to{transform:none;opacity:1}}
+.drawer .modal-section{animation:hero-rise .5s var(--ease) backwards}
+.drawer .modal-section:nth-of-type(1){animation-delay:.08s}
+.drawer .modal-section:nth-of-type(2){animation-delay:.16s}
+.drawer .modal-section:nth-of-type(3){animation-delay:.24s}
+.drawer .modal-section:nth-of-type(4){animation-delay:.32s}
+.seg-btn{transition:transform .2s var(--spring),background .25s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.seg-btn.active{animation:chip-pop .38s var(--spring)}
+@keyframes chip-pop{0%{transform:scale(.93)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.remote:not([hidden]){animation:remote-in .45s var(--spring)}
+@keyframes remote-in{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+.dp-btn,.dp-ok{transition:transform .18s var(--spring),color .18s var(--ease),background .18s var(--ease)}
+.dp-btn:hover{transform:scale(1.08)}
+.dp-ok:hover{transform:scale(1.06)}
+.toast{transition:opacity .25s var(--ease),transform .45s var(--spring)}
+.hintbar{animation:hero-rise .8s 1.15s var(--ease) backwards}
+.keycap{transition:transform .2s var(--spring),border-color .2s var(--ease)}
+.keys:hover .keycap{transform:translateY(-2px);border-color:var(--accent)}
+.avatar{transition:transform .35s var(--spring)}
+.avatar:hover{transform:scale(1.1) rotate(-5deg)}
+@media (prefers-reduced-motion:reduce){
+  .focus-comet{display:none!important}
+  .section-label::after{transform:scaleX(1)}
+  .focused,.tile:hover,.module:hover{transform:none}
+}
