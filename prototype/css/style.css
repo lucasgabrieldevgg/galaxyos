@@ -517,3 +517,13 @@ button:focus{outline:none}
   .section-label::after{transform:scaleX(1)}
   .focused,.tile:hover,.module:hover{transform:none}
 }
+
+/* vida-visivel: orbita perceptivel mesmo com o palco encolhido no celular */
+.logo .orbit{animation-duration:6s}
+.wp-a{animation-duration:17s}.wp-b{animation-duration:21s}.wp-c{animation-duration:14s}
+.clock{position:relative}
+.clock::after{content:"";position:absolute;left:190px;top:-270px;width:620px;height:620px;border:5px dashed rgba(125,211,252,.55);border-radius:50%;background:radial-gradient(circle at 50% 0,#F5B544 0 27px,rgba(245,181,68,.40) 28px 46px,transparent 47px);pointer-events:none;animation:vv-orbita 7s linear infinite}
+@keyframes vv-orbita{to{transform:rotate(360deg)}}
+.focused{animation:vv-foco 2.4s ease-in-out infinite}
+@keyframes vv-foco{0%,100%{box-shadow:var(--sh-focus)}50%{box-shadow:0 0 0 16px rgba(125,211,252,.42),0 18px 44px rgba(0,0,0,.45)}}
+@media (prefers-reduced-motion:reduce){.clock::after{display:none}.focused{animation:none!important}}
