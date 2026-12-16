@@ -27,8 +27,8 @@ Dark **"Deep Space"** look — default **Nebula** wallpaper (moving nebulae + ~2
 
 ### Try it now
 
-- **🚀 Live on GitHub Pages**: **https://lucasgabrieldevgg.github.io/galaxyos/**
-- **Repo**: https://github.com/lucasgabrieldevgg/galaxyos
+- **🚀 Live on GitHub Pages**: **https://lucsdevgg.github.io/galaxyos/**
+- **Repo**: https://github.com/lucsdevgg/galaxyos
 - **Straight from disk**: open `prototype/index.html` in any browser.
 - **Serving it** (recommended, fonts via Google Fonts): `cd prototype && python3 -m http.server 8901` → `http://localhost:8901`.
 
