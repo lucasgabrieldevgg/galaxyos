@@ -1,0 +1,8 @@
+# GalaxyOS
+
+> Web prototype (v0.3, Home only) of a Roku TV entertainment environment: a launcher-style home screen navigable with arrow keys like a TV remote, bilingual PT/EN, with theme/wallpaper settings. Games, Web Hub and Connect modules are shown as "Coming soon"; Settings is functional. The repository also contains a BrightScript/SceneGraph Roku channel, which is not this website.
+
+## Links
+- [Home](https://galaxyos-lucsdevgg.vercel.app/): the prototype home screen
+- [Privacy](https://galaxyos-lucsdevgg.vercel.app/privacy.html)
+- [Source code](https://github.com/lucsdevgg/galaxyos)
